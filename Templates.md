@@ -6,7 +6,9 @@ Title: Short description of feature/change
 **I want to** [perform an action],
 **So that** [I can achieve this value/benefit].
 
----
+
+***
+
 
 _To make the story "ready" for work, add a few quick bullet points to define when the task is actually finished and how to test if its finished_
 
