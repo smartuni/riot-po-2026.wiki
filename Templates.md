@@ -17,6 +17,8 @@ _To make the story "ready" for work, add a few quick bullet points to define whe
 - [ ] Data is encrypted and secure.
 - [ ] System confirms success with a notification.
 
+-> Pleass Add Team and Topic for Organisation
+
 ---
 
 ## Pull-Request
