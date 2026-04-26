@@ -43,3 +43,21 @@ If necessary to describe: Provide steps so the reviewer can reproduce your resul
 
 **Attachments**
 If necessary or helpful for the reviewer attach pictures or videos.
+
+## Code Review
+
+**Overall Feedback**
+
+[e.g., "Great work on this refactor! The logic is much cleaner now. I found a few small edge cases to look at."]
+
+**Critical Finds**
+
+List any "must-fixes" here (bugs, security risks, or breaking changes).
+
+**Suggestions & Improvements**
+
+Non-blocking ideas to make the code more readable or efficient.
+
+**Questions**
+
+Ask for clarification on parts that weren't immediately clear.
