@@ -1,6 +1,23 @@
+## Story/Ticket
+
+Title: Short description of feature/change
+
+**As a** [type of user],
+**I want to** [perform an action],
+**So that** [I can achieve this value/benefit].
+---
+<To make the story "ready" for work, add a few quick bullet points to define when the task is actually finished and how to test if its finished>
+Done looks like
+
+[ ] User can add/delete a card.
+[ ] Data is encrypted and secure.
+[ ] System confirms success with a notification.
+
+---
+
 ## Pull-Request
 
-#### Summary
+**Summary**
 Briefly describe the purpose of this PR. What problem does it solve?
 
 **Changes**
