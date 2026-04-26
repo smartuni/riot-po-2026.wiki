@@ -9,9 +9,9 @@ Title: Short description of feature/change
 <To make the story "ready" for work, add a few quick bullet points to define when the task is actually finished and how to test if its finished>
 Done looks like
 
-[ ] User can add/delete a card.
-[ ] Data is encrypted and secure.
-[ ] System confirms success with a notification.
+- [ ] User can add/delete a card.
+- [ ] Data is encrypted and secure.
+- [ ] System confirms success with a notification.
 
 ---
 
