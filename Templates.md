@@ -3,7 +3,9 @@
 Title: Short description of feature/change
 
 **As a** [type of user],
+
 **I want to** [perform an action],
+
 **So that** [I can achieve this value/benefit].
 
 
