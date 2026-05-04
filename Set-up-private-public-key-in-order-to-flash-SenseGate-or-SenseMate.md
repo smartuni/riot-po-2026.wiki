@@ -8,8 +8,8 @@ This module automatically generates Ed25519-Keys as well as registers devices in
 # How to: Setting up the keys
 ## A. Requirements
 
-* An **existing LoRaWAN-Application** in [[The Things Stack (TTN)](https://www.thethingsnetwork.org/)](https://www.thethingsnetwork.org/)
-* A **TTN API Token** with full application access (via [[TTN Console → API Keys](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/)](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/))
+* An **existing LoRaWAN-Application** in [The Things Stack (TTN)](https://www.thethingsnetwork.org/)
+* A **TTN API Token** with full application access (via [TTN Console → API Keys](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/))
 * Python 3.6 or later
 * Dependencies:
   ```bash
@@ -19,7 +19,7 @@ This module automatically generates Ed25519-Keys as well as registers devices in
 > [!NOTE]
 > Only steps 1 and 2 are neccessary if you want to flash the board. Do them only once after you clone the repository. 
 ### 1. TTN API Key
-1. Head to the [[TTN Portal](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/)](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/) and sign in
+1. Head to the [TTN Portal](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/) and sign in
 2. Press **API Keys**
 3. **Add API Key** and copy it
 4. Run this command inside **senseGate** or **senseMate** folder and paste in the API key
@@ -59,7 +59,7 @@ sensegates:
 ### 2. `secrets.yaml`
 
 This file should save the TTN-Auth-Token. 
-1. Head to the [[TTN Portal](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/)](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/) and sign in
+1. Head to the [TTN Portal](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/) and sign in
 2. Press **API Keys**
 3. **Add API Key** and copy it
 4. Create a file **secrets.yaml** on  
@@ -113,3 +113,4 @@ After executing both scripts:
 * All devices are registered with TTN
 * All keys (private & public) can be accessed inside a c-header-file
 * Each device can be integrated directly into RIOT OS or another C-Project via its specific `*_config.mk`
+
