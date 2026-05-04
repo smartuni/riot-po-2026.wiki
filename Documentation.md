@@ -1,2 +1,1 @@
-Space for everything about documentations. 
-dededdedewdedeeded
+Space for everything about documentations.
