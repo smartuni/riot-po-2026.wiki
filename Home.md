@@ -1,9 +1,9 @@
-- Workflow
-** work
-** git
-- Documentation
-- Setup
-- Links
-** Riot
-** Digikey
-- Milestones
+* Workflow
+    * work
+    * git
+* Documentation
+* Setup
+* Links
+    * Riot
+    * Digikey
+* Milestones
