@@ -179,5 +179,5 @@ The system primarily measures a combination of:
 ## Summary
 The project is divided into three focused teams:
 - **Software Team:** Core system logic, backend, frontend, and infrastructure
-- **Sense Mates Team:** Node coordination and device-level integration
+- **Sense Mates Team:** Hardware Node coordination and device-level integration
 - **Sense Gates Team:** Hardware nodes and system architecture support
