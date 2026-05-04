@@ -3,8 +3,7 @@
 | Priority | Goal |
 |----------|------|
 | 1 | Accurate device & user tracking |
-
-| 3 | Design SenseMate/Gate with smaller boards that can be easily mass-produced |
+| 2 | Design SenseMate/Gate with smaller boards that can be easily mass-produced |
 | 3 | Improve communication between nodes (e.g., add better ways to communicate such as audio) |
 | 4 | Refine how the system calculates its confidence in a result |
 | 5 | Improve logging and reporting by recording important and crucial information about system operation |
