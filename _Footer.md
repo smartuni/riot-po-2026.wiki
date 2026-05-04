@@ -135,6 +135,12 @@ The system primarily measures a combination of:
 
 ## Team Roles and Responsibilities
 
+## Supervisors / Project Caretakers
+
+- Michel Rottleuthner  
+- Leandro Lanzieri  
+- Professor Schmidt  
+
 ---
 
 ## Team 1: Software
