@@ -131,3 +131,47 @@ The ability of the system to grow in size and complexity without loss of perform
 ## Summary
 The system primarily measures a combination of:
 **Reliability, Availability, Accuracy, Performance, Maintainability, Interoperability, and Scalability.**
+
+
+## Team Roles and Responsibilities
+
+---
+
+## Team 1: Software
+
+| Name | Role | Studies | Competences |
+|------|------|--------|--------------|
+| Artin | Backend | AI | — |
+| Daniel | Frontend / Nodes / Backend | ITS | Git, React, Spring, C, hardware, CAD, minimal PCB design |
+| Julia | Backend | AI | — |
+| Julian | Nodes / Backend | AI | Git, infrastructure, CI/CD, build systems |
+| Ibrahim | Backend (flexible: C programming) | — | — |
+
+---
+
+## Team 2: Sense Mates
+
+| Name | Role | Studies | Competences |
+|------|------|--------|--------------|
+| Nico | Coordinator / Nodes | AI | Java, PHP, CSS, Git |
+| Raffael | Nodes / Frontend | AI | — |
+| Dario | Nodes / Backend | AI | — |
+| Samuel | Nodes | AI | — |
+
+---
+
+## Team 3: Sense Gates
+
+| Name | Role | Studies | Competences |
+|------|------|--------|--------------|
+| Colin | Nodes | — | — |
+| Felix | Nodes | — | — |
+| Maverick | Backend / Nodes | ITS | Git, C/C++, architecture & design, configuration management |
+
+---
+
+## Summary
+The project is divided into three focused teams:
+- **Software Team:** Core system logic, backend, frontend, and infrastructure
+- **Sense Mates Team:** Node coordination and device-level integration
+- **Sense Gates Team:** Hardware nodes and system architecture support
