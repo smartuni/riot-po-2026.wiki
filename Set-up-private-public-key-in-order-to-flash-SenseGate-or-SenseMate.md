@@ -1,7 +1,10 @@
 # Ed25519 Key-Setup & TTN-Device-configuration
 This module automatically generates Ed25519-Keys as well as registers devices inside an existing TTN-Application.
-
----  
+  
+> [!CAUTION]
+> ### Note regarding security
+> Private Keys can be accessed inside `.h`-files – these **should not be accessible from a public repository**.
+> `secrets.yaml` also contains sensitive data and should be excluded via `.gitignore`.
 # How to: Setting up the keys
 ## A. Requirements
 
@@ -13,7 +16,7 @@ This module automatically generates Ed25519-Keys as well as registers devices in
   pip install pynacl requests pyyaml
   ```
 ## B. Makefiles to automate the keys generation
-> [!Info]
+> [!NOTE]
 > Only steps 1 and 2 are neccessary if you want to flash the board. Do them only once after you clone the repository. 
 ### 1. TTN API Key
 1. Head to the [[TTN Portal](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/)](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/) and sign in
@@ -50,7 +53,7 @@ sensegates:
   count: 2
   id_prefix: sensegate
 ```
-> [!Info]
+> [!NOTE]
 > Replace **my-application** with the ID of your application in TTN Web Portal. For now this has been modified to **hawriotfloodgates26**
 
 ### 2. `secrets.yaml`
@@ -68,8 +71,6 @@ nodes/firmware/custom-modules/key-distro/util_scripts/
 ttn_auth_token: "NNSXS.XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 ```
 and replace it with your **API Key**
-> [!Danger]
-> **NEVER** upload this file to the repository! We have excluded it using the **.gitignore**
   
 
 ## D. Usage
@@ -112,10 +113,3 @@ After executing both scripts:
 * All devices are registered with TTN
 * All keys (private & public) can be accessed inside a c-header-file
 * Each device can be integrated directly into RIOT OS or another C-Project via its specific `*_config.mk`
----
-> [! Important]
-> ### Note regarding security
-> Private Keys can be accessed inside `.h`-files – these **should not be accessible from a public repository**.
-> `secrets.yaml` also contains sensitive data and should be excluded via `.gitignore`.
-
----
