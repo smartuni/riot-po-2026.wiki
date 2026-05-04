@@ -3,6 +3,7 @@ date: Juli 2025
 title: "![arc42](images/arc42-logo.png) Template"
 ---
 
+
 # 
 
 **Über arc42**
