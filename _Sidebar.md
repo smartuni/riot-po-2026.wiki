@@ -1,3 +1,3 @@
 * [Hauptseite](Home)
-    * [Unterseite 1](Projekt-Dokumentation/Teil-1)
-    * [Unterseite 2](Projekt-Dokumentation/Teil-2)
+* [Dokumentation](Dokumentation)
+    * [arc42 Vorlage](arc42-Vorlage)
