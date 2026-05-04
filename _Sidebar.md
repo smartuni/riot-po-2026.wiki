@@ -1,3 +1,3 @@
 * [Hauptseite](Home)
-* [Dokumentation](Dokumentation)
-    * [arc42 Vorlage](/arc42-Vorlage)
+* [Documentation](Documentation)
+    * [arc42 Template](arc42-template)
