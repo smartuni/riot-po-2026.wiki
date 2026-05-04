@@ -28,3 +28,106 @@
 | R8 | The system shall define a standardized serialization format for data packaging and unpackaging during storage, transmission, and reception to ensure compatibility across nodes. |
 | R9 | The system shall provide a real-time dashboard summarizing system health, device status, and key metrics, accessible to both users and administrators. |
 | R10 | The docking station shall support device charging, firmware/software updates, and local read/write access to stored data when the main server is unavailable, with automatic sync when reconnected. |
+
+
+
+## System Quality Attributes Measured
+
+The system requirements evaluate the following key quality attributes:
+
+---
+
+### 1. Reliability
+The ability of the system to operate continuously and correctly under normal and fault conditions.
+
+**Covers:**
+- Accurate device & user tracking
+- Handling undefined components without failure
+- Structured logging without system crashes
+- Docking station fallback operation during server downtime
+
+**Short Scenario:**
+- A node temporarily loses connection, but continues logging and syncing data once reconnected without data loss or crash.
+
+---
+
+### 2. Availability
+The degree to which the system remains operational and accessible when needed.
+
+**Covers:**
+- Always-available system summary/dashboard
+- Docking station local access when server is unavailable
+
+**Short Scenario:**
+- The main server goes offline, but users can still access stored data and summaries via the docking station.
+
+---
+
+### 3. Accuracy / Correctness
+The degree to which system outputs are correct, consistent, and trustworthy.
+
+**Covers:**
+- Correct device-user tracking mappings
+- Confidence scoring of results
+- Integrity of data packaging/unpackaging
+
+**Short Scenario:**
+- The system correctly identifies a user-device pair and assigns a confidence score based on sensor reliability.
+
+---
+
+### 4. Performance (Efficiency)
+How quickly and efficiently the system responds to operations and processes data.
+
+**Covers:**
+- Low-latency inter-node communication
+- Time synchronization across nodes
+- Responsive system dashboard updates
+
+**Short Scenario:**
+- A message sent between nodes is received and processed in near real-time with minimal delay.
+
+---
+
+### 5. Maintainability
+How easily the system can be monitored, debugged, and modified over time.
+
+**Covers:**
+- Structured logging and reporting
+- Modular hardware design (SenseMate/Gate boards)
+- Standardized data serialization and packaging
+
+**Short Scenario:**
+- A hardware module is replaced, and the system automatically logs the change and adapts without code modification.
+
+---
+
+### 6. Interoperability
+The ability of different system components and nodes to work together seamlessly.
+
+**Covers:**
+- Inter-node communication (including audio support)
+- Data packaging/unpackaging across systems
+- Docking station integration with devices and server
+
+**Short Scenario:**
+- A node sends data in one format, and another node successfully decodes and processes it without errors.
+
+---
+
+### 7. Scalability (Implied Attribute)
+The ability of the system to grow in size and complexity without loss of performance or stability.
+
+**Covers:**
+- Multi-node communication design
+- Mass-producible hardware architecture
+- Distributed tracking system support
+
+**Short Scenario:**
+- New nodes are added to the system and immediately begin communicating without degrading overall performance.
+
+---
+
+## Summary
+The system primarily measures a combination of:
+**Reliability, Availability, Accuracy, Performance, Maintainability, Interoperability, and Scalability.**
