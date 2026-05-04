@@ -1,3 +1,3 @@
 * [Hauptseite](Home)
-* [Dokumentation](/Dokumentation)
+* [Dokumentation](Dokumentation)
     * [arc42 Vorlage](/arc42-Vorlage)
