@@ -1,7 +1,7 @@
 * Workflow
     * work
     * git
-* Documentation
+* (Documentation)[wiki/Documentation]
 * Setup
 * Links
     * Riot
