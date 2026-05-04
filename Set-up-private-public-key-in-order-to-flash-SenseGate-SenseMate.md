@@ -13,7 +13,7 @@ This module automatically generates Ed25519-Keys as well as registers devices in
   pip install pynacl requests pyyaml
   ```
 ## B. Makefiles to automate the keys generation
-> [! Info]
+> [!Info]
 > Only steps 1 and 2 are neccessary if you want to flash the board. Do them only once after you clone the repository. 
 ### 1. TTN API Key
 1. Head to the [[TTN Portal](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/)](https://eu1.cloud.thethings.network/console/applications/hawriotfloodgates26/) and sign in
