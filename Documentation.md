@@ -1,4 +1,13 @@
 We decided to use arc42 for documentation. 
+Information about [arc42](https://arc42.org/) 
+
+### Examples
+
+Some Examples on how to use arc42.
+ 
+* https://www.dokchess.de/en/
+* https://hsc.aim42.org/arc42/chapters/chap-01-Requirements.html
+* https://biking.michael-simons.eu/docs/index.html
 
 ## Chapters
 * [01-IntroductionAndGoals](01-IntroductionAndGoals)
