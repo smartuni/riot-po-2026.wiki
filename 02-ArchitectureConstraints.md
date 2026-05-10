@@ -8,6 +8,10 @@
 | TC2 | Devices Should communicate with Bluethoth. |
 | TC3 | The RIOT OS needs to support the devices. |
 | TC4 | The firmware is programmed in C (C++ might cause Problems with compatibility) |
+| TC5 | Frontend is programmed in React |
+| TC6 | Backend is programmed in Java with Spring Boot |
+|  |  |
+|  |  |
 
 
 ## Organisational Constraints
