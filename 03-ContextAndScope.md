@@ -33,3 +33,40 @@ graph LR
 ```
 
 ## Technical Context
+
+```Mermaid
+graph TD
+    %% Knoten-Definitionen
+    TTN["fa:fa-cloud THE THINGS NETWORK"]
+    Backend["fa:fa-server Backend<br/>(Server)"]
+    Frontend["fa:fa-desktop Frontend<br/>(Pilot Dashboard)"]
+    Gateway["fa:fa-broadcast-tower LoRa Wan Gateways"]
+    
+    Gate1["fa:fa-microchip Gate 1<br/>(Sensor/Actor)"]
+    SenseMate["fa:fa-tablet-alt SenseMate<br/>(Display Unit)"]
+
+    %% Verbindungen mit Protokollen
+    TTN <-->|MQTT| Backend
+    Backend <-->|REST & WebSockets| Frontend
+    TTN <--> Gateway
+    
+    Gateway <-->|LoRa| Gate1
+    Gateway <-->|LoRa| SenseMate
+    
+    Gate1 <-->|Bluetooth| SenseMate
+
+    %% Styling
+    style TTN fill:#007bff,color:#fff,stroke:#333
+    style Backend fill:#333,color:#fff
+    style Frontend fill:#f8f9fa,stroke:#333
+    style Gateway fill:#28a745,color:#fff
+    style Gate1 fill:#e9ecef,stroke:#333
+    style SenseMate fill:#e9ecef,stroke:#333
+    
+    %% Zusätzliche Legende/Labels
+    subgraph Wireless_Communication [Funkübertragung]
+        Gateway
+        Gate1
+        SenseMate
+    end
+```
