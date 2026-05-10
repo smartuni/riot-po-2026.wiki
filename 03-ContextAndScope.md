@@ -1,6 +1,7 @@
 # Context And Scope
 
 ## Business Context
+
 ```mermaid
 graph LR
     %% Definition der Knoten mit Icons
@@ -34,7 +35,7 @@ graph LR
 
 ## Technical Context
 
-```Mermaid
+```mermaid
 graph TD
     %% Knoten-Definitionen
     TTN["fa:fa-cloud THE THINGS NETWORK"]
