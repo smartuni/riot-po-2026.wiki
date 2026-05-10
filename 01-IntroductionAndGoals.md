@@ -132,10 +132,13 @@ The system primarily measures a combination of:
 
 ## Stakeholders
 
-| Role/Name    | Contact         | Expectations        |
-|--------------|-----------------|---------------------|
-| *\<Role-1\>* | *\<Contact-1\>* | *\<Expectation-1\>* |
-| *\<Role-2\>* | *\<Contact-2\>* | *\<Expectation-2\>* |
+| Role/Name          | Goal            | Expectations        |
+|--------------------|-----------------|---------------------|
+| Polder Pilot       | Wants a handy, working device thats easy to use. | Doenst want to read documentation |
+| Polder Technicion  | Wants a understandable backend and reliable information. | Doesnt wants to read documentation but a place to check how things work.  |
+| Polder Company     | Wants a reliable complete package that improves processes. | Want a documented Project for maintainabality and improving things. |
+| RIOT Organisators  | *\<Contact-2\>* | Want Documentation for Maintainabaility and future Teams. |
+| RIOT Team          | *\<Contact-2\>* | Want documentation to understand how things work and understand decisions. |
 
 ## Team Roles and Responsibilities
 
