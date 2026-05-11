@@ -101,8 +101,13 @@ In bootloader mode, the drive should be forwarded/mounted to **/media/adafruit**
 
 ### Fixing permission issues (make without sudo)
 1. Fix permission issues with /dev/ttyACM0: (wsl reboot is needed)
+Ubuntu:
 ```
-sudo usermod -aG dialout $USER  
+sudo usermod -aG dialout $USER
+```
+Arch Linux:
+```
+sudo usermod -a -G uucp $USER
 ```
 2. Fix permission issues in your repository 
 ```
