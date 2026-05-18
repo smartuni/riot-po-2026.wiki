@@ -48,58 +48,57 @@ $busid ="<busid>"; usbipd bind --busid $busid; usbipd attach --wsl --auto-attach
 > - The command should forward the connection from Windows to WSL, as long as the terminal is open. Closing the terminal stops the usb forwarding.
 > - If you change the USB Port of the adafruit, you may need to Ctrl + C and change busid to the correct one.
 
-2. On WSL, create automount file
+2. Run this command to create the file
 ```
-sudo nano /etc/systemd/system/media-adafruit.automount
+/etc/udev/rules.d/99-automount-by-label.rules
 ```
-and paste this text
+and add this text:
 ```
-[Unit]
-Description=Adafruit Feather Board
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_FS_LABEL}!="", \
+  RUN+="/usr/local/bin/automount-by-label.sh add %k %E{ID_FS_LABEL}"
 
-[Automount]
-Where=/media/adafruit
-TimeoutIdleSec=0
+ACTION=="remove", SUBSYSTEM=="block", ENV{ID_FS_LABEL}!="", \
+  RUN+="/usr/local/bin/automount-by-label.sh remove %k %E{ID_FS_LABEL}"
+```
+then,
+```
+/usr/local/bin/automount-by-label.sh
+```
+and add this text
+```
+#!/bin/bash
+ACTION=$1
+DEVNAME=$2
+LABEL=$3
+MOUNT_POINT="/media/$LABEL"
 
-[Install]
-WantedBy=multi-user.target
+case "$ACTION" in
+  add)
+    mkdir -p "$MOUNT_POINT"
+    systemd-mount --no-block --automount=yes \
+    -o uid=1000,gid=1000,umask=022 \
+    "/dev/$DEVNAME" "$MOUNT_POINT"
+    ;;
+  remove)
+    systemd-mount --umount "$MOUNT_POINT" 2>/dev/null
+    rmdir "$MOUNT_POINT" 2>/dev/null
+    ;;
+esac
 ```
-3. Retrieve the adafruit's **device ID** by running
+then run this command
 ```
-ls /dev/disk/by-id | grep Adafruit
-```
-4. Run
-```
-sudo nano /etc/systemd/system/media-adafruit.mount
+sudo chmod +x /usr/local/bin/automount-by-label.sh
+sudo udevadm control --reload-rules
 ```
 
-and paste following text. **Replace the ID there, on the line What=**
-```
-[Unit]
-Description=Adafruit Feather Board
-
-[Mount]
-What=/dev/disk/by-id/<ID>
-Where=/media/adafruit
-Type=vfat
-Options=defaults,nofail,uid=1000,gid=1000,umask=0022
-
-[Install]
-WantedBy=multi-user.target
-```
-5. Restart the system daemon and enable the automount
-```
-sudo systemctl daemon-reload && sudo systemctl enable media-adafruit.automount && sudo systemctl start media-adafruit.automount
-```
-In bootloader mode, the drive should be forwarded/mounted to **/media/adafruit**, where in USB Serial Mode, it is still forwarded to **/dev/ttyACM0**
+In bootloader mode, the drive should be forwarded/mounted to **/media/\[drive\]**, where in USB Serial Mode, it is still forwarded to **/dev/ttyACM0**
 > [!NOTE]
-> If you want to delete or change configuration just run
-> ```
-> sudo systemctl disable media-adafruit.automount
-> ```
-> and delete both **.automount** and **.mount** files
+> If you want to delete or change configuration just delete
+> `/etc/udev/rules.d/99-automount-by-label.rules`
+> and
+> `/usr/local/bin/automount-by-label.sh`
 
-### Fixing permission issues (make without sudo)
+### Fixing permission issues
 1. Fix permission issues with /dev/ttyACM0: (wsl reboot is needed)
 Ubuntu:
 ```
