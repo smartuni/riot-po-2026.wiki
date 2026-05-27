@@ -48,7 +48,7 @@ $busid ="<busid>"; usbipd bind --busid $busid; usbipd attach --wsl --auto-attach
 > - The command should forward the connection from Windows to WSL, as long as the terminal is open. Closing the terminal stops the usb forwarding.
 > - If you change the USB Port of the adafruit, you may need to Ctrl + C and change busid to the correct one.
 
-2. Run this command to create the file
+2. Create the file on
 ```
 /etc/udev/rules.d/99-automount-by-label.rules
 ```
@@ -60,11 +60,11 @@ ACTION=="add", SUBSYSTEM=="block", ENV{ID_FS_LABEL}!="", \
 ACTION=="remove", SUBSYSTEM=="block", ENV{ID_FS_LABEL}!="", \
   RUN+="/usr/local/bin/automount-by-label.sh remove %k %E{ID_FS_LABEL}"
 ```
-then,
+then create another file on:
 ```
 /usr/local/bin/automount-by-label.sh
 ```
-and add this text
+and with this text
 ```
 #!/bin/bash
 ACTION=$1
