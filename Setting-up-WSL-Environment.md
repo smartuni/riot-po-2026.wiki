@@ -40,9 +40,9 @@ wsl --shutdown
 ```
 usbipd list
 ```
-search for the device and note down that **busid** for following next command:
+search for the device and note down that **busid** for following command. Busid example for this code is 2-1
 ```
-$busid ="<busid>"; usbipd bind --busid $busid; usbipd attach --wsl --auto-attach --busid $busid
+$busid ="2-1"; usbipd bind --busid $busid; usbipd attach --wsl --auto-attach --busid $busid
 ```
 > [!NOTE]
 > - The command should forward the connection from Windows to WSL, as long as the terminal is open. Closing the terminal stops the usb forwarding.
