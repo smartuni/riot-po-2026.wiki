@@ -33,6 +33,10 @@ where
 ```
 wsl --shutdown
 ```
+then
+```
+wsl
+```
 
 ### Enabling Automount of the Adafruit from Windows to WSL
 1. Connect the Adafruit board to the computer, and set the board to the **Bootloader Mode** (press the reset button 2x). You should see a removeable drive popping up in Windows.
