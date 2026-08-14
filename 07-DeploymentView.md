@@ -1,6 +1,6 @@
 
 ### Time synchronisation
-´´´mermaid
+```mermaid
 flowchart TB
     SG[SenseGate]
     SM[SenseMate]
@@ -34,4 +34,4 @@ flowchart TB
     BACKEND -->|WebSocket / STOMP| FRONTEND
     FRONTEND --> BROWSER
 
-´´´
+```
