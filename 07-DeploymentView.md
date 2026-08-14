@@ -1,30 +1,37 @@
-# Deployment View
 
-## Infrastructure Level 1
+### Time synchronisation
+´´´mermaid
+flowchart TB
+    SG[SenseGate]
+    SM[SenseMate]
 
-***\<Overview Diagram\>***
+    subgraph SERVER["Server / Infrastructure"]
+        MQTT[MQTT Broker]
 
-Motivation  
-*\<explanation in text form\>*
+        subgraph APP["Backend Application"]
+            BACKEND[Spring Boot Backend]
+            HLC[HlcClock]
+            SERVICES[GateService<br/>GateActivityService<br/>HealthStatusService]
+        end
 
-Quality and/or Performance Features  
-*\<explanation in text form\>*
+        DB[(PostgreSQL Database)]
+    end
 
-Mapping of Building Blocks to Infrastructure  
-*\<description of the mapping\>*
+    subgraph CLIENT["Client"]
+        FRONTEND[React / Vite Frontend]
+        BROWSER[Web Browser]
+    end
 
-## Infrastructure Level 2
+    SG -->|MQTT uplink| MQTT
+    SM -->|MQTT uplink| MQTT
 
-### *\<Infrastructure Element 1\>*
+    MQTT -->|MQTT messages| BACKEND
 
-*\<diagram + explanation\>*
+    BACKEND --> HLC
+    BACKEND --> SERVICES
+    SERVICES --> DB
 
-### *\<Infrastructure Element 2\>*
+    BACKEND -->|WebSocket / STOMP| FRONTEND
+    FRONTEND --> BROWSER
 
-*\<diagram + explanation\>*
-
-…​
-
-### *\<Infrastructure Element n\>*
-
-*\<diagram + explanation\>*
+´´´
