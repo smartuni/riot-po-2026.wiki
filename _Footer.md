@@ -1,13 +1,10 @@
 ### ** Time synchronisation:**
+##### Risks and Technical Debt
 
-To provide a consistent ordering of events across distributed
-components, the system uses Hybrid Logical Clocks (HLC). Each
-SenseGate generates timestamps containing a physical and logical
-component. The backend processes these timestamps and uses them
-when handling gate state changes.
-
-This approach allows events from different devices to be ordered
-even when their physical clocks are not perfectly synchronized.
+| Risk | Consequence | Possible improvement |
+| --- | --- | --- |
+| Device timestamps are trusted | Incorrect device HLC values may influence ordering. | Validate remote timestamp drift and reject impossible values. |
+| Limited real-environment validation | Behavior under real LoRaWAN delay and device drift is not fully proven. | Run end-to-end tests with multiple physical devices. 
 
 
 ### **Testing strategy:**
