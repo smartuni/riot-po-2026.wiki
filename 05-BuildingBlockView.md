@@ -38,14 +38,7 @@ flowchart TB
 | State | `lastPhysical` and `lastLogical`, stored in memory. |
 | Quality requirement | Timestamps should preserve event ordering even when physical clocks are equal or remote device clocks are behind. |
 
-##### Runtime Behavior
 
-1. For an incoming uplink, the MQTT handler reads `hlc_phy` and `hlc_log` from the payload.
-2. The handler calls `HlcClock.receive(remotePhysical, remoteLogical)`.
-3. `HlcClock` compares backend system time, previous backend HLC state, and remote HLC state.
-4. The largest physical time is selected.
-5. The logical counter is reset or incremented depending on which physical time won.
-6. The merged HLC timestamp is stored with the gate or gate activity.
 
 ##### Interfaces
 
