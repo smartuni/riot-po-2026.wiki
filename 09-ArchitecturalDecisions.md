@@ -1,6 +1,28 @@
 # Architecture Decisions
 
-ADR-002: Use Hybrid Logical Clocks for event ordering
+### ADR-001: Use MQTT for device-to-backend communication
+
+Context
+
+SenseGate and SenseMate devices need to communicate their status and observations to the backend. The communication should support distributed IoT devices and tolerate devices being connected independently of the backend.
+
+Decision
+
+MQTT is used as the communication protocol between the SenseGate/SenseMate devices and the backend.
+
+Rationale
+
+MQTT is designed for lightweight publish/subscribe communication and is suitable for resource-constrained IoT devices. The MQTT broker also decouples the devices from the backend application.
+
+Consequences
+
+Devices do not need a direct connection to the backend.
+The broker handles message distribution.
+The backend can process different message types through the MQTT message handler.
+An additional MQTT infrastructure component is required.
+
+
+### ADR-002: Use Hybrid Logical Clocks for event ordering
 
 Context
 
@@ -16,8 +38,28 @@ HLC combines physical time with a logical counter. This preserves a relationship
 
 Consequences
 
-Uplink messages contain hlc_phy and hlc_log.
-The backend maintains its own HLC state.
-HlcClock.receive() merges the remote timestamp with the backend clock.
 Gate activities can store the resulting HLC timestamp.
 The system has additional timestamp information that needs to be persisted and handled.
+
+### ADR-003: Separate current gate state from gate activities
+
+Context
+
+The system needs to represent both the current state of a gate and the history of events/observations associated with that gate.
+
+Decision
+
+Use separate GateEntity and GateActivityEntity concepts, managed by GateService and GateActivityService.
+
+Rationale
+
+The current state and historical activities have different purposes. GateEntity represents the current state, while GateActivityEntity represents other events 
+
+This avoids using the current gate record as a replacement for the complete history.
+
+Consequences
+
+Current gate state can be queried efficiently.
+Historical activities can be stored independently.
+Additional activity types can be introduced without changing the meaning of GateEntity.
+The backend has two related service responsibilities.
